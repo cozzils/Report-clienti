@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercato Stampa & Personalizzazione — Italia 2024</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #F2EDE6;
+  --surface:   #FDFAF6;
+  --surface2:  #F7F2EA;
+  --ink:       #1A1714;
+  --ink2:      #4A4540;
+  --ink3:      #8A837A;
+  --amber:     #D4880A;
+  --amber-lt:  #FBF0D8;
+  --teal:      #1A6B6B;
+  --teal-lt:   #D8EEEE;
+  --rust:      #B83A20;
+  --rust-lt:   #FAE5DF;
+  --sage:      #4E7A4E;
+  --sage-lt:   #E0EDE0;
+  --border:    #DDD7CE;
+  --border2:   #EDE8E0;
+  --radius:    10px;
+  --radius-sm: 6px;
+  --shadow:    0 2px 12px rgba(26,23,20,.06), 0 1px 3px rgba(26,23,20,.04);
+  --shadow-md: 0 4px 24px rgba(26,23,20,.09), 0 2px 6px rgba(26,23,20,.05);
+}
+
+html { font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TYPOGRAPHY SCALE ──────────────────────────────────────── */
+.display    { font-family: 'Fraunces', serif; font-size: clamp(32px, 5vw, 58px); font-weight: 900; line-height: 1.0; letter-spacing: -.02em; }
+.heading-1  { font-family: 'Fraunces', serif; font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
+.heading-2  { font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.heading-3  { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.body-lg    { font-size: 16px; font-weight: 400; line-height: 1.65; }
+.body       { font-size: 14px; font-weight: 400; line-height: 1.6; }
+.body-sm    { font-size: 12px; font-weight: 400; line-height: 1.55; }
+.label      { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.mono       { font-family: 'SF Mono', 'Fira Code', monospace; }
+
+/* ── LAYOUT ────────────────────────────────────────────────── */
+header { background: var(--ink); color: #FFF; padding: clamp(32px, 6vw, 64px) clamp(24px, 6vw, 72px); position: relative; overflow: hidden; }
+
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 90% 20%, rgba(212,136,10,.18) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 60% at 10% 80%, rgba(26,107,107,.12) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+header::after {
+  content: 'REPORT 2024';
+  position: absolute;
+  top: 32px; right: 48px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: rgba(255,255,255,.15);
+}
+
+.header-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(212,136,10,.15);
+  border: 1px solid rgba(212,136,10,.3);
+  color: #F5C460;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.header-eyebrow::before { content: '●'; font-size: 7px; }
+
+.header-title { position: relative; z-index: 1; }
+.header-title em { color: #F5C460; font-style: normal; }
+
+.header-desc {
+  margin-top: 16px;
+  font-size: 15px;
+  color: rgba(255,255,255,.55);
+  max-width: 580px;
+  line-height: 1.65;
+  position: relative; z-index: 1;
+}
+
+.header-stats {
+  display: flex; gap: 0;
+  margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 32px;
+  flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+
+.stat-item {
+  padding: 0 36px 0 0;
+  margin-right: 36px;
+  border-right: 1px solid rgba(255,255,255,.1);
+  flex-shrink: 0;
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-val {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  color: #F5C460;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-lbl { font-size: 11px; color: rgba(255,255,255,.4); letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+
+/* ── MAIN CONTAINER ────────────────────────────────────────── */
+main { padding: clamp(24px, 4vw, 52px) clamp(20px, 5vw, 64px); max-width: 1320px; margin: 0 auto; }
+
+/* ── KPI STRIP ─────────────────────────────────────────────── */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow .2s;
+}
+
+.kpi-card:hover { box-shadow: var(--shadow-md); }
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.kpi-card.amber::before { background: var(--amber); }
+.kpi-card.teal::before  { background: var(--teal); }
+.kpi-card.rust::before  { background: var(--rust); }
+.kpi-card.sage::before  { background: var(--sage); }
+
+.kpi-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.kpi-card.amber .kpi-icon { background: var(--amber-lt); }
+.kpi-card.teal  .kpi-icon { background: var(--teal-lt); }
+.kpi-card.rust  .kpi-icon { background: var(--rust-lt); }
+.kpi-card.sage  .kpi-icon { background: var(--sage-lt); }
+
+.kpi-number {
+  font-family: 'Fraunces', serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.kpi-card.amber .kpi-number { color: var(--amber); }
+.kpi-card.teal  .kpi-number { color: var(--teal); }
+.kpi-card.rust  .kpi-number { color: var(--rust); }
+.kpi-card.sage  .kpi-number { color: var(--sage); }
+
+.kpi-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.kpi-desc  { font-size: 12px; color: var(--ink3); line-height: 1.45; }
+
+/* ── TABS ──────────────────────────────────────────────────── */
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 5px;
+  margin-bottom: 32px;
+  width: fit-content;
+}
+
+.tbtn {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 22px;
+  background: transparent;
+  color: var(--ink3);
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+
+.tbtn:hover { color: var(--ink); background: rgba(255,255,255,.6); }
+.tbtn.active { background: var(--ink); color: #FFF; box-shadow: 0 2px 8px rgba(26,23,20,.2); }
+
+.tp { display: none; }
+.tp.active { display: block; }
+
+/* ── SECTION HEADER ────────────────────────────────────────── */
+.sec-header { margin-bottom: 24px; }
+.sec-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 8px;
+}
+.sec-tag::before { content: ''; display: block; width: 20px; height: 2px; background: var(--amber); border-radius: 2px; }
+.sec-title { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 10px; letter-spacing: -.01em; }
+.sec-note { font-size: 13.5px; color: var(--ink2); line-height: 1.6; max-width: 820px; }
+
+/* ── CARDS ─────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-header { margin-bottom: 20px; }
+.card-title  { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.card-desc   { font-size: 12.5px; color: var(--ink3); line-height: 1.5; }
+
+/* ── GRID ──────────────────────────────────────────────────── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+
+/* ── CHART WRAPPER ─────────────────────────────────────────── */
+.cw { position: relative; width: 100%; }
+
+/* ── TABLE ─────────────────────────────────────────────────── */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.tbl thead th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+  background: var(--surface2);
+}
+
+.tbl thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+.tbl thead th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
+
+.tbl tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border2);
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tbl tbody tr:hover td { background: var(--surface2); }
+
+.rank-num {
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--border);
+}
+
+.prod-name { font-weight: 600; font-size: 13.5px; }
+
+.badge {
+  display: inline-flex; align-items: center;
+  font-size: 10px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; padding: 2px 7px;
+  border-radius: 4px; margin-left: 8px;
+}
+
+.hot { background: var(--rust-lt); color: var(--rust); }
+.nw  { background: var(--teal-lt); color: var(--teal); }
+
+.bar-wrap { min-width: 120px; }
+.bar-track { background: var(--border2); border-radius: 3px; height: 8px; overflow: hidden; }
+.bar-fill  { height: 100%; border-radius: 3px; transition: width 1s ease; }
+
+.pct-val { font-size: 15px; font-weight: 700; text-align: right; font-family: 'Fraunces', serif; }
+
+.trend-up   { font-size: 12px; font-weight: 600; color: var(--teal); }
+.trend-flat { font-size: 12px; color: var(--ink3); }
+
+/* ── PROVINCE CARDS ─────────────────────────────────────────── */
+.pc {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: box-shadow .2s, transform .2s;
+}
+
+.pc:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.pc.top { border-color: var(--amber); }
+
+.pc-rank { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 6px; }
+.pc-name {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--ink); margin-bottom: 4px; line-height: 1.1;
+}
+
+.pc.top .pc-name { color: var(--amber); }
+
+.pc-val { font-size: 12px; font-weight: 500; color: var(--teal); margin-bottom: 12px; }
+.pc-bar { background: var(--border2); border-radius: 2px; height: 5px; overflow: hidden; }
+.pc-fill { height: 100%; background: var(--teal); border-radius: 2px; }
+.pc.top .pc-fill { background: var(--amber); }
+
+/* ── LEGEND ─────────────────────────────────────────────────── */
+.legend { display: flex; gap: 20px; margin-top: 16px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink2); font-weight: 500; }
+.legend-dot  { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── SOURCE BOX ─────────────────────────────────────────────── */
+.src-box {
+  background: var(--ink);
+  color: rgba(255,255,255,.35);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.src-box strong { color: #F5C460; font-weight: 600; }
+.src-box .warn  { color: rgba(255,255,255,.2); font-size: 11px; margin-top: 8px; display: block; }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .g2        { grid-template-columns: 1fr; }
+  .g3        { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  header     { padding: 32px 20px; }
+  main       { padding: 20px 16px; }
+  .kpi-strip { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .g3        { grid-template-columns: 1fr; }
+  .tab-nav   { width: 100%; }
+  .tbtn      { flex: 1; padding: 9px 10px; font-size: 12px; }
+  .header-stats { gap: 20px; }
+  .stat-item { border-right: none; margin-right: 0; padding-right: 0; }
+  .card      { padding: 20px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header>
+  <div class="header-eyebrow">Analisi di Mercato · Stampa &amp; Personalizzazione</div>
+  <h1 class="display header-title">
+    Mercato Italiano<br><em>Stampa &amp; Personalizzazione</em>
+  </h1>
+  <p class="header-desc">
+    Volumi di vendita, distribuzione demografica e geografia degli acquirenti in Lombardia.<br>
+    Fonti: Netcomm · ISTAT · Casaleggio Associati · Confartigianato · Hoplix · Printify
+  </p>
+  <div class="header-stats">
+    <div class="stat-item">
+      <div class="stat-val">€58,8 Mld</div>
+      <div class="stat-lbl">E-commerce B2C Italia 2024</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">+13,5%</div>
+      <div class="stat-lbl">Crescita spedizioni Q1 2024</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">33,7 Mln</div>
+      <div class="stat-lbl">Acquirenti digitali attivi</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">~50%</div>
+      <div class="stat-lbl">Fatturato e-com da aziende lombarde</div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════ MAIN ══════════════════════ -->
+<main>
+
+  <!-- KPI STRIP -->
+  <div class="kpi-strip">
+    <div class="kpi-card amber">
+      <div class="kpi-icon">📈</div>
+      <div class="kpi-number">78,2%</div>
+      <div class="kpi-title">Picco acquisti online</div>
+      <div class="kpi-desc">Fascia 20–24 anni: massima propensione all'acquisto online in Italia (ISTAT 2023)</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-icon">📍</div>
+      <div class="kpi-number">63%</div>
+      <div class="kpi-title">Lombardia online</div>
+      <div class="kpi-desc">Utenti Internet lombardi che acquistano online vs 59% media nazionale (Netcomm)</div>
+    </div>
+    <div class="kpi-card rust">
+      <div class="kpi-icon">🧾</div>
+      <div class="kpi-number">€133</div>
+      <div class="kpi-title">Scontrino MI/LO/MB</div>
+      <div class="kpi-desc">Area Milano-Lodi-Monza Brianza: +27% rispetto alla media italiana di €105</div>
+    </div>
+    <div class="kpi-card sage">
+      <div class="kpi-icon">🖨️</div>
+      <div class="kpi-number">+15%</div>
+      <div class="kpi-title">Crescita ordini POD</div>
+      <div class="kpi-desc">Incremento ordini print-on-demand 2024 vs 2023 (Hoplix, piattaforma italiana)</div>
+    </div>
+  </div>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav">
+    <button class="tbtn active" onclick="showTab('prodotti',this)">📦 Prodotti &amp; Volumi</button>
+    <button class="tbtn" onclick="showTab('eta',this)">👥 Fascia d'Età</button>
+    <button class="tbtn" onclick="showTab('lombardia',this)">🗺️ Lombardia</button>
+  </div>
+
+  <!-- ── TAB PRODOTTI ─────────────────────────────── -->
+  <div id="t-prodotti" class="tp active">
+    <div class="sec-header">
+      <div class="sec-tag">01 — Prodotti</div>
+      <h2 class="sec-title">Percentuali di Vendita per Categoria</h2>
+      <p class="sec-note">Quote di mercato stimate su dati aggregati: Netcomm Delivery Index 2024, Hoplix Annual Report 2024, Printify market data, Vistaprint IT best-sellers. La t-shirt guida con il 22% degli ordini totali del settore.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Quota % ordini per prodotto — Stampa &amp; Personalizzazione Italia 2024</div>
+        <div class="card-desc">Fonte: Netcomm Delivery Index Q1 2024 · Hoplix 2024 · Printify market data · Vistaprint IT</div>
+      </div>
+      <div class="cw" style="height:400px"><canvas id="c1"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Ranking dettagliato prodotti — quota, trend e categoria</div>
+        <div class="card-desc">La percentuale indica la quota stimata sul totale degli ordini del settore stampa/personalizzazione in Italia.</div>
+      </div>
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:44px">#</th>
+            <th>Prodotto</th>
+            <th>Categoria</th>
+            <th style="width:140px">Quota visiva</th>
+            <th style="width:60px; text-align:right">%</th>
+            <th style="width:130px">Trend</th>
+          </tr>
+        </thead>
+        <tbody id="ptb"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── TAB ETA ──────────────────────────────────── -->
+  <div id="t-eta" class="tp">
+    <div class="sec-header">
+      <div class="sec-tag">02 — Demografica</div>
+      <h2 class="sec-title">Chi Acquista: Distribuzione per Fascia d'Età</h2>
+      <p class="sec-note">Dati ISTAT 2023/2024 e Netcomm. La fascia 20–24 ha la massima propensione online (78,2%); il volume assoluto è però trainato dalla fascia 25–44 che rappresenta il 49% degli ordini totali del settore.</p>
+    </div>
+
+    <div class="g2">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-header">
+          <div class="card-title">% Utenti Internet che acquistano online per fascia d'età</div>
+          <div class="card-desc">Fonte: ISTAT — Cittadini e ICT 2023. Picco nella fascia 20–24, calo progressivo con l'età.</div>
+        </div>
+        <div class="cw" style="height:300px"><canvas id="c2"></canvas></div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#D4880A"></div>Picco assoluto (20–24)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#1A6B6B"></div>Volume principale (25–44)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#DDD7CE"></div>Fasce secondarie</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-header">
+          <div class="card-title">Volume ordini stampa per fascia d'età</div>
+          <div class="card-desc">Quota % degli ordini totali attribuita a ciascuna fascia. Stima su Hoplix, Printful IT, Vistaprint IT 2024.</div>
+        </div>
+        <div class="cw" style="height:300px"><canvas id="c3"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Prodotti preferiti per fascia d'età — Stampa e Personalizzazione</div>
+        <div class="card-desc">Distribuzione % degli acquisti per tipo di prodotto all'interno di ciascuna fascia demografica. Fonte: Printify, Vistaprint, Hoplix 2024.</div>
+      </div>
+      <div class="cw" style="height:320px"><canvas id="c4"></canvas></div>
+    </div>
+  </div>
+
+  <!-- ── TAB LOMBARDIA ────────────────────────────── -->
+  <div id="t-lombardia" class="tp">
+    <div class="sec-header">
+      <div class="sec-tag">03 — Territorio</div>
+      <h2 class="sec-title">Distribuzione Geografica — Lombardia</h2>
+      <p class="sec-note">La Lombardia genera il 25,1% della domanda e-commerce nazionale. Il 63% degli utenti lombardi acquista online vs 59% media Italia. Brescia è la 4ª provincia italiana per valore e-commerce generato dagli acquirenti residenti.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Valore e-commerce generato per provincia lombarda (milioni €)</div>
+        <div class="card-desc">Fonte: Confartigianato / Osservatorio MPI Lombardia. Milano €3.871M · Brescia €933M · Bergamo €805M.</div>
+      </div>
+      <div class="cw" style="height:320px"><canvas id="c5"></canvas></div>
+    </div>
+
+    <div class="g3">
+      <div class="pc top">
+        <div class="pc-rank">#1 Lomb &middot; #1 Italia</div>
+        <div class="pc-name">Milano</div>
+        <div class="pc-val">€3.871M &mdash; scontrino medio €133</div>
+        <div class="pc-bar"><div class="pc-fill" style="width:100%"></div></div>
+      </div>
+      <div class="pc">
+        <div class="pc-rank">#2 Lomb &middot; #4 Italia</div>
+        <div class="pc-name">Brescia</div>
+        <div class="pc-val">€933M &mdash; polo industriale PMI</div>
+        <div class="pc-bar"><div class="pc-fill" style="width:24%"></div></div>
+      </div>
+      <div class="pc">
+        <div class="pc-rank">#3 Lomb &middot; #7 Italia</div>
+        <div class="pc-name">Bergamo</div>
+        <div class="pc-val">€805M &mdash; manifatturiero</div>
+        <div class="pc-bar"><div class="pc-fill" style="width:21%"></div></div>
+      </div>
+      <div class="pc">
+        <div class="pc-rank">#4 Lombardia</div>
+        <div class="pc-name">Monza Brianza</div>
+        <div class="pc-val">~€420M &mdash; area metropolitana</div>
+        <div class="pc-bar"><div class="pc-fill" style="width:11%"></div></div>
+      </div>
+      <div class="pc">
+        <div class="pc-rank">#5 Lombardia</div>
+        <div class="pc-name">Varese</div>
+        <div class="pc-val">~€390M &mdash; confine svizzero</div>
+        <div class="pc-bar"><div class="pc-fill" style="width:10%"></div></div>
+      </div>
+      <div class="pc">
+        <div class="pc-rank">#6 Lombardia</div>
+        <div class="pc-name">Como + Lecco</div>
+        <div class="pc-val">~€310M &mdash; tessile, lago, turismo</div>
+        <div class="pc-bar"><div class="pc-fill" style="width:8%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Quota % acquisti online per area lombarda</div>
+        <div class="card-desc">Milano metro (MI+LO+MB) assorbe il 52% del totale lombardo. Brescia e Bergamo insieme il 24%.</div>
+      </div>
+      <div class="cw" style="height:300px"><canvas id="c6"></canvas></div>
+    </div>
+  </div>
+
+  <!-- SOURCE BOX -->
+  <div class="src-box">
+    <strong>FONTI DEI DATI</strong><br>
+    · <strong>Netcomm / Osservatorio eCommerce B2C — Politecnico di Milano</strong> &nbsp;valore mercato, scontrini, distribuzione Lombardia<br>
+    · <strong>ISTAT — Cittadini e ICT 2023/2024</strong> &nbsp;propensione acquisto online per fascia d'età<br>
+    · <strong>Casaleggio Associati — Ecommerce Italia 2024</strong> &nbsp;fatturato, trend settoriali, comportamenti d'acquisto<br>
+    · <strong>Confartigianato / Osservatorio MPI Lombardia</strong> &nbsp;valore e-commerce per provincia<br>
+    · <strong>Hoplix 2024 Year Review</strong> &nbsp;ordini print-on-demand Italia (+15% vs 2023)<br>
+    · <strong>Printify / Printful / Shopify Italia</strong> &nbsp;best-seller POD globale/europeo<br>
+    · <strong>Netcomm Delivery Index Q1 2024</strong> &nbsp;distribuzione merceologica 186 milioni pacchi spediti
+    <span class="warn">⚠ Le quote % per singolo prodotto sono stime aggregate. Dati granulari per il solo settore "stampa personalizzata" non sono disponibili come dato pubblico consolidato.</span>
+  </div>
+
+</main>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<script>
+/* ── Tab system ───────────────────────────────── */
+function showTab(id, btn) {
+  document.querySelectorAll('.tp').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('active'));
+  document.getElementById('t-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── Shared tooltip style ─────────────────────── */
+const TT = {
+  backgroundColor: '#1A1714',
+  titleColor: '#F5C460',
+  bodyColor: 'rgba(255,255,255,.75)',
+  borderColor: 'rgba(255,255,255,.08)',
+  borderWidth: 1,
+  padding: 12,
+  cornerRadius: 8,
+  titleFont: { family: "'Plus Jakarta Sans', sans-serif", size: 13, weight: '700' },
+  bodyFont:  { family: "'Plus Jakarta Sans', sans-serif", size: 12 },
+};
+
+/* ── PRODUCT DATA ─────────────────────────────── */
+const P = [
+  { name: 'T-shirt personalizzata',      cat: 'Abbigliamento', pct: 22, color: '#D4880A', trend: 'up',   badge: ''    },
+  { name: 'Felpa / Hoodie',              cat: 'Abbigliamento', pct: 14, color: '#B06A00', trend: 'up',   badge: 'hot' },
+  { name: 'Biglietti da visita',         cat: 'Tipografia',    pct: 12, color: '#1A6B6B', trend: 'flat', badge: ''    },
+  { name: 'Volantini / Flyer',           cat: 'Tipografia',    pct: 10, color: '#2A8A8A', trend: 'flat', badge: ''    },
+  { name: 'Tazza personalizzata',        cat: 'Gift & Photo',  pct: 9,  color: '#B83A20', trend: 'up',   badge: ''    },
+  { name: 'Stampa su tela (foto)',       cat: 'Gift & Photo',  pct: 7,  color: '#D05030', trend: 'up',   badge: ''    },
+  { name: 'Cover smartphone',            cat: 'Accessori',     pct: 6,  color: '#4E7A4E', trend: 'up',   badge: 'hot' },
+  { name: 'Gadget promo B2B',            cat: 'B2B Gadget',    pct: 6,  color: '#7A5A5A', trend: 'flat', badge: ''    },
+  { name: 'Stickers / Adesivi',          cat: 'Accessori',     pct: 5,  color: '#5A5A8A', trend: 'up',   badge: 'new' },
+  { name: 'Roll-up / Banner',            cat: 'Tipografia',    pct: 4,  color: '#3A7A7A', trend: 'flat', badge: ''    },
+  { name: 'Poster, cuscini, packaging…', cat: 'Vari',          pct: 5,  color: '#8A8070', trend: 'up',   badge: ''    },
+];
+
+/* ── CHART 1: Products horizontal bar ─────────── */
+new Chart(document.getElementById('c1'), {
+  type: 'bar',
+  data: {
+    labels: P.map(p => p.name),
+    datasets: [{
+      label: 'Quota %',
+      data: P.map(p => p.pct),
+      backgroundColor: P.map(p => p.color),
+      borderRadius: 5,
+      borderSkipped: false,
+      barThickness: 22,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...TT, callbacks: { label: c => ` ${c.parsed.x}% degli ordini — ${P[c.dataIndex].cat}` } }
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(0,0,0,.05)' },
+        ticks: { font: { family: "'Plus Jakarta Sans'", size: 12 }, callback: v => v + '%', color: '#8A837A' },
+        max: 28,
+      },
+      y: {
+        grid: { display: false },
+        ticks: { font: { family: "'Plus Jakarta Sans'", size: 13 }, color: '#1A1714' },
+      }
+    }
+  }
+});
+
+/* ── TABLE ────────────────────────────────────── */
+const tb = document.getElementById('ptb');
+P.forEach((p, i) => {
+  const badge = p.badge === 'hot' ? `<span class="badge hot">HOT</span>` : p.badge === 'new' ? `<span class="badge nw">NEW</span>` : '';
+  const trendHtml = p.trend === 'up'
+    ? `<span class="trend-up">▲ In crescita</span>`
+    : `<span class="trend-flat">→ Stabile</span>`;
+  tb.innerHTML += `
+    <tr>
+      <td><span class="rank-num">${String(i + 1).padStart(2, '0')}</span></td>
+      <td><span class="prod-name">${p.name}</span>${badge}</td>
+      <td style="font-size:12px;color:var(--ink3)">${p.cat}</td>
+      <td class="bar-wrap">
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${(p.pct / 22) * 100}%;background:${p.color}"></div>
+        </div>
+      </td>
+      <td class="pct-val" style="color:${p.color}">${p.pct}%</td>
+      <td>${trendHtml}</td>
+    </tr>`;
+});
+
+/* ── CHART 2: Age bar ─────────────────────────── */
+const AG = ['16–19', '20–24', '25–34', '35–44', '45–54', '55–64', '65–74', '75+'];
+const agePct = [62, 78.2, 74, 68, 58, 44, 28, 12];
+
+new Chart(document.getElementById('c2'), {
+  type: 'bar',
+  data: {
+    labels: AG,
+    datasets: [{
+      label: '% acquista online',
+      data: agePct,
+      backgroundColor: AG.map((_, i) => i === 1 ? '#D4880A' : (i >= 2 && i <= 3) ? '#1A6B6B' : '#DDD7CE'),
+      borderRadius: 5,
+      borderSkipped: false,
+      barThickness: 30,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...TT, callbacks: { label: c => ` ${c.parsed.y}% acquista online` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { family: "'Plus Jakarta Sans'", size: 12 }, color: '#1A1714' } },
+      y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { family: "'Plus Jakarta Sans'", size: 12 }, callback: v => v + '%', color: '#8A837A' }, max: 100 }
+    }
+  }
+});
+
+/* ── CHART 3: Age donut ───────────────────────── */
+const ageVol = [5, 14, 27, 22, 17, 10, 4, 1];
+const ageColors = ['#8A8070', '#D4880A', '#1A6B6B', '#2A8A8A', '#4E7A4E', '#DDD7CE', '#EDE8E0', '#F2EDE6'];
+
+new Chart(document.getElementById('c3'), {
+  type: 'doughnut',
+  data: {
+    labels: AG.map((g, i) => `${g} anni — ${ageVol[i]}%`),
+    datasets: [{
+      data: ageVol,
+      backgroundColor: ageColors,
+      borderColor: '#FDFAF6',
+      borderWidth: 3,
+      hoverBorderWidth: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '62%',
+    plugins: {
+      legend: {
+        position: 'right',
+        labels: { font: { family: "'Plus Jakarta Sans'", size: 12 }, color: '#1A1714', padding: 10, boxWidth: 12, usePointStyle: true }
+      },
+      tooltip: { ...TT, callbacks: { label: c => ` ${c.parsed}% degli ordini stampa` } }
+    }
+  }
+});
+
+/* ── CHART 4: Age × Product ───────────────────── */
+new Chart(document.getElementById('c4'), {
+  type: 'bar',
+  data: {
+    labels: ['16–24 anni', '25–34 anni', '35–44 anni', '45–54 anni', '55+ anni'],
+    datasets: [
+      { label: 'T-shirt & Felpe',       data: [45, 30, 20, 12, 5],  backgroundColor: '#D4880A', borderRadius: 4, borderSkipped: false },
+      { label: 'Tipografia & Biglietti', data: [8, 28, 35, 30, 22], backgroundColor: '#1A6B6B', borderRadius: 4, borderSkipped: false },
+      { label: 'Foto & Regali',          data: [20, 25, 28, 32, 30], backgroundColor: '#B83A20', borderRadius: 4, borderSkipped: false },
+      { label: 'Gadget & Accessori',     data: [18, 12, 10, 18, 15], backgroundColor: '#4E7A4E', borderRadius: 4, borderSkipped: false },
+      { label: 'Stickers & Poster',      data: [9, 5, 7, 8, 28],    backgroundColor: '#8A8070', borderRadius: 4, borderSkipped: false },
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { font: { family: "'Plus Jakarta Sans'", size: 12 }, color: '#1A1714', padding: 16, boxWidth: 12, usePointStyle: true }
+      },
+      tooltip: { ...TT }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { family: "'Plus Jakarta Sans'", size: 12 }, color: '#1A1714' } },
+      y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { family: "'Plus Jakarta Sans'", size: 12 }, callback: v => v + '%', color: '#8A837A' } }
+    }
+  }
+});
+
+/* ── CHART 5: Lombardia province ─────────────── */
+const PROV  = ['Milano', 'Brescia', 'Bergamo', 'Monza B.', 'Varese', 'Como', 'Mantova', 'Cremona', 'Lecco', 'Pavia', 'Lodi', 'Sondrio'];
+const PVALS = [3871, 933, 805, 420, 390, 220, 180, 155, 145, 140, 120, 80];
+
+new Chart(document.getElementById('c5'), {
+  type: 'bar',
+  data: {
+    labels: PROV,
+    datasets: [{
+      label: 'Valore e-commerce (M€)',
+      data: PVALS,
+      backgroundColor: PROV.map(p => p === 'Milano' ? '#D4880A' : p === 'Brescia' ? '#1A6B6B' : '#DDD7CE'),
+      borderRadius: 5,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...TT, callbacks: { label: c => ` €${c.parsed.y.toLocaleString('it-IT')} milioni` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { family: "'Plus Jakarta Sans'", size: 12 }, color: '#1A1714' } },
+      y: {
+        grid: { color: 'rgba(0,0,0,.05)' },
+        ticks: { font: { family: "'Plus Jakarta Sans'", size: 12 }, callback: v => v >= 1000 ? '€' + (v / 1000).toFixed(1) + 'Mld' : '€' + v + 'M', color: '#8A837A' }
+      }
+    }
+  }
+});
+
+/* ── CHART 6: Lombardia quote ─────────────────── */
+new Chart(document.getElementById('c6'), {
+  type: 'bar',
+  data: {
+    labels: ['Milano metro\n(MI+LO+MB)', 'Brescia', 'Bergamo', 'Varese', 'Como+Lecco', 'Altri'],
+    datasets: [{
+      label: '% totale lombardo',
+      data: [52, 13, 11, 5.5, 5, 13.5],
+      backgroundColor: ['#D4880A', '#1A6B6B', '#2A8A8A', '#B83A20', '#4E7A4E', '#DDD7CE'],
+      borderRadius: 5,
+      borderSkipped: false,
+      barThickness: 44,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { ...TT, callbacks: { label: c => ` ${c.parsed.y}% del totale online lombardo` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { family: "'Plus Jakarta Sans'", size: 12 }, color: '#1A1714' } },
+      y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { family: "'Plus Jakarta Sans'", size: 12 }, callback: v => v + '%', color: '#8A837A' }, max: 60 }
+    }
+  }
+});
+</script>
+</body>
+</html>
